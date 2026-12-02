@@ -6,7 +6,7 @@ from functools import partial
 def part_n(selector_fn, ids):
     counts = Counter(ids)
     values_by_count_asc = sorted(counts, key=counts.get)
-    return math.prod(int(key) for key in selector_fn(values_by_count_asc))
+    return math.prod(map(int, selector_fn(values_by_count_asc)))
 
 
 part_1 = partial(part_n, lambda values: values[-3:])
