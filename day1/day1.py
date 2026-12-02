@@ -3,8 +3,8 @@ from collections import Counter
 from functools import partial
 
 
-def part_n(selector_fn, ids):
-    counts = Counter(ids)
+def part_n(selector_fn, id_strings):
+    counts = Counter(id_strings)
     values_by_count_asc = sorted(counts, key=counts.get)
     return math.prod(map(int, selector_fn(values_by_count_asc)))
 
